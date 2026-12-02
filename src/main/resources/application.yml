@@ -1,0 +1,36 @@
+
+server:
+  port: 8181
+
+spring:
+  application:
+    name: email-service
+
+  artemis:
+    mode: native
+    broker-url: tcp://localhost:61616
+    user: ${ARTEMIS_USER:learning}
+    password: ${ARTEMIS_PASSWORD:learning123}
+
+  jms:
+    pub-sub-domain: false
+    template:
+      delivery-mode: persistent
+
+app:
+  jms:
+    email-queue: email.queue
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.learning.email: INFO

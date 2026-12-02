@@ -1,0 +1,21 @@
+
+services:
+  artemis:
+    image: apache/artemis:latest-alpine
+    container_name: email-artemis
+
+    ports:
+      - "61616:61616"
+      - "8161:8161"
+
+    environment:
+      ARTEMIS_USER: learning
+      ARTEMIS_PASSWORD: learning123
+
+    volumes:
+      - artemis_data:/var/lib/artemis-instance
+
+    restart: unless-stopped
+
+volumes:
+  artemis_data:
